@@ -1,32 +1,36 @@
-# AI Voice Agent — Pretty Good AI Engineering Challenge
+# AI Voice Agent Tester
 
-An autonomous voice bot that places real phone calls to an AI phone agent and
-conducts realistic, multi-turn conversations to test its behavior across a
-range of scenarios (scheduling, refills, hours/insurance questions, and edge
-cases).
+An autonomous voice bot that places real phone calls to AI phone agents and
+conducts natural, multi-turn conversations to test how they actually behave
+— not just whether they answer, but whether they handle real conversational
+pressure: ambiguous requests, impatient callers, interruptions, and
+questions outside their intended scope.
 
-Built for the Pretty Good AI AI Engineering Challenge. Target line used for
-all test calls: **+1-805-439-8008**.
+I built this to dig into a question I found genuinely interesting: most
+"AI phone agent" demos are one-shot, scripted-sounding exchanges. I wanted
+to see what happens when you actually push on one — hold a real back-and-forth
+conversation, interrupt it, ask it something unclear, and see where it breaks.
 
 ## How it works (short version)
 
-Twilio places an outbound call and streams live call audio to a small FastAPI
-server over a WebSocket. That server bridges the audio directly to OpenAI's
-Realtime API (speech-to-speech), which generates the bot's spoken responses
-in real time. See [`docs/architecture.md`](docs/architecture.md) for the full
+Twilio places an outbound call and streams live call audio to a small
+FastAPI server over a WebSocket. That server bridges the audio directly to
+OpenAI's Realtime API (speech-to-speech), which generates the bot's spoken
+responses in real time — no separate transcription or text-to-speech step in
+the loop. See [`docs/architecture.md`](docs/architecture.md) for the full
 reasoning behind this design and the alternatives considered.
 
 ## Setup
 
 ### 1. Prerequisites
 - Python 3.9+
-- A [Twilio](https://www.twilio.com) account (Pay-as-you-go, not trial — trial
-  accounts inject an announcement message that breaks the call flow) with one
-  voice-capable phone number
+- A [Twilio](https://www.twilio.com) account (Pay-as-you-go, not trial —
+  trial accounts inject an announcement message that breaks the call flow)
+  with one voice-capable phone number
 - An [OpenAI](https://platform.openai.com) account with Realtime API access
   and a funded API credit balance
-- [ngrok](https://ngrok.com) (or similar) for local tunneling — a free account
-  is sufficient
+- [ngrok](https://ngrok.com) (or similar) for local tunneling — a free
+  account is sufficient
 
 ### 2. Install dependencies
 ```bash
@@ -71,7 +75,7 @@ transcript is saved automatically by the server as the call happens.
 ## Project structure
 
 ```
-├── src/                  # Core bridge/orchestration logic — reusable, not tied to any specific business
+├── src/                  # Core bridge/orchestration logic — reusable, not tied to any specific target
 │   ├── server.py          # FastAPI server: Twilio <-> OpenAI Realtime bridge
 │   ├── run_call.py         # Main script: place a call for a given scenario, save recording + transcript
 │   ├── hangup_call.py      # Utility: force-end an active call by SID
@@ -81,21 +85,22 @@ transcript is saved automatically by the server as the call happens.
 ├── calls/                 # Output: recordings (.mp3) + transcripts (.json) per call
 ├── docs/
 │   ├── architecture.md    # Design decisions and tradeoffs
-│   └── bug_report.md      # Bugs found in Pretty Good AI's agent during testing
+│   └── findings.md        # Notable behavior observed while testing a live demo agent
 ├── .env.example
 └── requirements.txt
 ```
 
 Configuration (`config/scenarios.yaml`) is intentionally kept separate from
-core logic (`src/`) — retargeting this bot at a different business or test
-scenarios means editing the YAML file only; nothing in `src/` needs to change.
+core logic (`src/`) — pointing this at a different phone system or different
+test scenarios means editing the YAML file only; nothing in `src/` needs to
+change.
 
 ## Notable design decisions
 
 - **OpenAI Realtime API (speech-to-speech) over a cascaded STT→LLM→TTS
   pipeline** — chosen for lower latency and more natural turn-taking, which
-  was the top evaluation priority for this challenge. See
-  [`docs/architecture.md`](docs/architecture.md) for the full tradeoff
+  is the main thing that makes or breaks whether a conversation feels real.
+  See [`docs/architecture.md`](docs/architecture.md) for the full tradeoff
   analysis.
 - **Audio format matching** — both Twilio and OpenAI are configured to use
   G.711 μ-law audio, Twilio's native telephony format, so no transcoding
@@ -122,7 +127,10 @@ scenarios means editing the YAML file only; nothing in `src/` needs to change.
   version could adapt the persona's approach based on how the conversation
   unfolds in real time.
 
-## Bug report
+## What testing turned up
 
-See [`docs/bug_report.md`](docs/bug_report.md) for issues found in Pretty
-Good AI's agent during testing.
+Running this against a live demo healthcare voice agent surfaced some
+genuinely interesting failure modes — including a case where the agent gave
+two contradictory answers to the same factual question within a single
+conversation. See [`docs/findings.md`](docs/findings.md) for the full
+writeup.
