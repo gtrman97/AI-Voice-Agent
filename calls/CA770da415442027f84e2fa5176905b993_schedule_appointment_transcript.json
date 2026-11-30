@@ -9,7 +9,7 @@
   },
   {
     "speaker": "agent",
-    "text": "Thank you for calling Pivot Point Orthopaedics."
+    "text": "Thank you for calling [clinic name redacted]."
   },
   {
     "speaker": "bot",
@@ -41,7 +41,7 @@
   },
   {
     "speaker": "agent",
-    "text": "Your appointment is confirmed for Monday, August 17th at 10.30 a.m. with Dr. Bricker at Pivot Point Orthopedics. Please bring your photo ID, insurance card, a list of current medications, and any imaging discs you have. Is there anything else I can help you with today?"
+    "text": "Your appointment is confirmed for Monday, August 17th at 10.30 a.m. with [provider name redacted] at [clinic name redacted]. Please bring your photo ID, insurance card, a list of current medications, and any imaging discs you have. Is there anything else I can help you with today?"
   },
   {
     "speaker": "bot",
