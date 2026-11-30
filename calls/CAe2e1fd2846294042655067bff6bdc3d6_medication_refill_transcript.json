@@ -9,7 +9,7 @@
   },
   {
     "speaker": "agent",
-    "text": "Thank you for calling Pivot Point Orthopedics."
+    "text": "Thank you for calling [clinic name redacted]."
   },
   {
     "speaker": "agent",
@@ -49,6 +49,6 @@
   },
   {
     "speaker": "agent",
-    "text": "Hello, you've reached the Pretty Good AI test line. Goodbye."
+    "text": "Hello, you've reached the [company name redacted] test line. Goodbye."
   }
 ]

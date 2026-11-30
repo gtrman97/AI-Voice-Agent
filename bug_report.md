@@ -1,7 +1,6 @@
-# Bug Report — Pretty Good AI Voice Agent
+# Bug Report — AI Voice Agent
 
-Findings from testing Pretty Good AI's phone agent ("Pivot Point
-Orthopedics" demo line) at +1-805-439-8008, across 10 real recorded calls
+Findings from testing a conversational AI phone agent (demo line), across 10 real recorded calls
 covering scheduling, rescheduling, cancellation, medication refills,
 hours/location/insurance questions, and edge cases. Call recordings and
 transcripts referenced below are in `calls/`.
@@ -50,7 +49,7 @@ When the caller asked to be connected to someone who could provide the exact
 opening time (since the agent admitted it didn't know), the agent responded
 *"Transferring you now. Thank you"* — but the call did not actually reach a
 different person or department. It looped directly to the system's own
-closing message ("You've reached the Pretty Good AI test line. Goodbye"),
+closing message ("You've reached the AI demo test line. Goodbye"),
 ending the call rather than transferring it.
 
 **Impact:** This is a broken escalation path. A caller who hits a dead end
@@ -69,7 +68,7 @@ The agent was asked for today's hours. It first responded: *"Usually clinics
 are open until the late afternoon on **Saturdays in May**... but it can
 vary."* The call took place on a **Friday**, not a Saturday, and the current
 month was not May. Moments later in the same call, the agent gave a
-different, apparently correct answer: *"Pivot Point Orthopedics is open
+different, apparently correct answer: *"The clinic is open
 until noon today, **Friday**."*
 
 **Impact:** The agent gave two different, mutually inconsistent answers to

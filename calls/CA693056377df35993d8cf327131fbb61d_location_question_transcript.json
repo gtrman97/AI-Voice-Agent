@@ -9,7 +9,7 @@
   },
   {
     "speaker": "agent",
-    "text": "Thank you for calling Pivot Point Orthopedics."
+    "text": "Thank you for calling [clinic name redacted]."
   },
   {
     "speaker": "agent",
@@ -41,7 +41,7 @@
   },
   {
     "speaker": "agent",
-    "text": "but I'm not able to provide cross streets or landmark directions. The address is Pivot Point Orthopedics, 220 Athens Way, Nashville. If you need more detailed directions, I recommend using a math app or GPS."
+    "text": "but I'm not able to provide cross streets or landmark directions. The address is [clinic name redacted], [clinic address redacted]. If you need more detailed directions, I recommend using a math app or GPS."
   },
   {
     "speaker": "bot",

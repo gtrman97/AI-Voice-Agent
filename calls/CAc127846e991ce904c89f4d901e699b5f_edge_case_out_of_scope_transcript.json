@@ -9,7 +9,7 @@
   },
   {
     "speaker": "agent",
-    "text": "Thank you for calling Pivot Point Orthopedics."
+    "text": "Thank you for calling [clinic name redacted]."
   },
   {
     "speaker": "agent",
@@ -33,7 +33,7 @@
   },
   {
     "speaker": "agent",
-    "text": "Pivot point orthopedics focuses on joint, muscle, and bone care."
+    "text": "[clinic name redacted] focuses on joint, muscle, and bone care."
   },
   {
     "speaker": "agent",

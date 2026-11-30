@@ -9,7 +9,7 @@
   },
   {
     "speaker": "agent",
-    "text": "Thank you for calling Pivot Point Orthopedics. Would you like to create a demo patient profile? I just need your first and last name to get started."
+    "text": "Thank you for calling [clinic name redacted]. Would you like to create a demo patient profile? I just need your first and last name to get started."
   },
   {
     "speaker": "bot",
